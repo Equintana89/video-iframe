@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CXone WebCam</title>
+    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'self' *.niceincontact.com *.nicecxone.com;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="webcam-container">
+        <div class="header">
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span class="status-text" id="statusText">Connecting...</span>
+            </div>
+            <div class="participant-info">
+                <span class="participant-count" id="participantCount">1 participant</span>
+            </div>
+        </div>
+        
+        <div class="video-main">
+            <video id="localVideo" autoplay muted playsinline>
+                Your browser does not support video.
+            </video>
+            <div class="video-overlay">
+                <div class="camera-off-message" id="cameraOffMessage" style="display: none;">
+                    <div class="camera-icon">📷</div>
+                    <p>Camera is off</p>
+                </div>
+                <div class="connection-message" id="connectionMessage">
+                    <div class="spinner"></div>
+                    <p>Initializing camera...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls-panel">
+            <div class="primary-controls">
+                <button class="control-btn" id="muteBtn" onclick="toggleMute()">
+                    <span class="btn-icon">🎤</span>
+                    <span class="btn-label">Mute</span>
+                </button>
+                <button class="control-btn" id="cameraBtn" onclick="toggleCamera()">
+                    <span class="btn-icon">📹</span>
+                    <span class="btn-label">Camera</span>
+                </button>
+                <button class="control-btn end-call" onclick="endCall()">
+                    <span class="btn-icon">📞</span>
+                    <span class="btn-label">End</span>
+                </button>
+            </div>
+            <div class="secondary-controls">
+                <button class="control-btn small" onclick="toggleSettings()">
+                    <span class="btn-icon">⚙️</span>
+                </button>
+                <button class="control-btn small" onclick="toggleFullscreen()">
+                    <span class="btn-icon">⛶</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="settings-panel" id="settingsPanel" style="display: none;">
+            <h3>Camera Settings</h3>
+            <div class="setting-group">
+                <label for="cameraSelect">Camera:</label>
+                <select id="cameraSelect" onchange="switchCamera()"></select>
+            </div>
+            <div class="setting-group">
+                <label for="micSelect">Microphone:</label>
+                <select id="micSelect" onchange="switchMicrophone()"></select>
+            </div>
+            <div class="setting-group">
+                <label for="qualitySelect">Video Quality:</label>
+                <select id="qualitySelect" onchange="changeQuality()">
+                    <option value="720p">720p HD</option>
+                    <option value="480p" selected>480p</option>
+                    <option value="360p">360p</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
